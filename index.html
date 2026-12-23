@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flies Must Rush, juego de carriles para Android</title>
+<meta name="claude:search" content="Página del juego Flies Must Rush para Android: portada en la costa, su relación con Flies Must Die y cómo se juega, los capítulos de la historia, héroes animados del modo Infinito, videos, capturas verticales y pasos para ser tester. Diseño oscuro azul noche con baba verde animada.">
+<meta name="description" content="Del universo de Flies Must Die: guía a un pelotón de ixaris por un mundo tomado por las moscas. Juego de carriles para Android, en desarrollo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gecko Apps">
+<meta property="og:title" content="Flies Must Rush">
+<meta property="og:description" content="Del universo de Flies Must Die: guía a un pelotón de ixaris por un mundo tomado por las moscas.">
+<meta property="og:url" content="https://br105.github.io/fliesmustrush-releases/">
+<meta property="og:image" content="https://br105.github.io/fliesmustrush-releases/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0F1C">
+<link rel="icon" href="img/icono.webp">
+<style>
+  @font-face{font-family:Titulos;src:url(img/titulos.ttf);font-weight:700;font-display:swap}
+  :root{color-scheme:dark;--fondo:#0c0f1c;--panel:#151a2e;--texto:#f4f3ee;--suave:#aeb4c8;--verde:#6fe02f;--baba:#f2c832;--morado:#8a3fc4;--borde:rgba(255,255,255,.1);--curva:cubic-bezier(.2,.8,.2,1)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;color:var(--texto);background:var(--fondo);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+  a{color:var(--baba)}
+  a:focus-visible,button:focus-visible,.tira:focus-visible{outline:3px solid var(--baba);outline-offset:3px}
+  h1,h2,h3{font-family:Titulos,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h2{font-size:clamp(2.1rem,5.8vw,4.2rem);line-height:.98;text-transform:uppercase;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;transform:skewX(-7deg);transform-origin:0 100%;letter-spacing:-.01em}
+  p{margin:0;text-wrap:pretty}
+  img{display:block}
+  .ancho{max-width:1180px;margin:0 auto;padding:0 20px}
+  section,section.ancho{padding-top:clamp(80px,12vw,150px)}
+  .sub{color:var(--suave);max-width:54ch;margin-top:16px}
+
+  .barra{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:background .3s}
+  .barra.solida{background:rgba(12,15,28,.94)}
+  .cabeza{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;opacity:0;transition:opacity .3s}
+  .solida .cabeza,.cabeza:focus-visible{opacity:1}
+  .cabeza img{width:36px;height:36px;border-radius:9px}
+  .barra nav{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(12,15,28,.6)}
+  .barra nav a{color:var(--texto);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px}
+  .barra nav a:hover{background:rgba(255,255,255,.12)}
+
+  .portada{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .portada picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,15,28,.9),rgba(12,15,28,.55) 34%,transparent 58%),linear-gradient(0deg,rgba(12,15,28,.5),transparent 22%)}
+  .portada .ancho{width:100%}
+  .portada .caja{width:min(430px,38vw)}
+  h1 img{width:100%;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .lema{font-size:1.2rem;line-height:1.45;margin:22px 0;max-width:32ch}
+  .boton{display:inline-block;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px;background:var(--verde);color:#0d2305;transition:transform .2s var(--curva),background .2s}
+  .boton:hover{background:#86f046;transform:translateY(-2px)}
+  .boton:active{transform:scale(.97)}
+  .nota{margin-top:12px;font-size:.92rem;color:#d3d7e4}
+  @media(max-width:760px){
+    .barra nav a{padding:8px 9px;font-size:.86rem}.cabeza span{display:none}
+    .portada{align-items:stretch}
+    .portada::after{background:linear-gradient(0deg,var(--fondo) 3%,rgba(12,15,28,.86) 24%,transparent 48%)}
+    .portada .caja{width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:74px 0 34px}
+    h1{width:min(300px,74vw,42svh)}
+    .lema{margin:auto 0 16px;font-size:1.1rem}
+  }
+
+  /* Escenario de fondo con baba en la orilla (FMR-Promo/fuente/baba_orilla.py): bucle, y quieta si piden menos movimiento */
+  .universo,.infinito,.cierre{position:relative;isolation:isolate}
+  .universo::before,.infinito::before,.cierre::before{content:"";position:absolute;z-index:2;inset:-4px 0 auto;height:clamp(200px,26vw,400px);background:url(img/baba-anim.webp) 0 0/auto 100% repeat-x;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);pointer-events:none}
+  .infinito::before{background-position-x:-620px}.cierre::before{background-position-x:-240px}
+  @media(prefers-reduced-motion:reduce){.universo::before,.infinito::before,.cierre::before{background-image:url(img/baba.webp)}}
+  .esc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+
+  .universo{padding:clamp(190px,22vw,320px) 0 clamp(70px,9vw,130px);overflow:hidden}
+  .universo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,15,28,.94) 30%,rgba(12,15,28,.62)),linear-gradient(0deg,var(--fondo),transparent 30%)}
+  .juega{display:grid;grid-template-columns:1fr minmax(0,480px);gap:clamp(30px,6vw,90px);align-items:center}
+  .juega h3{margin-top:44px;font-size:1.5rem}
+  .juega ul{list-style:none;margin:16px 0 0;padding:0}
+  .juega li{padding:14px 0;border-top:1px solid var(--borde);color:#c3c8d8;max-width:50ch}
+  .juega li b{display:block;color:var(--texto);font-size:1.12rem}
+  .otro{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:10px 22px 10px 10px;border-radius:14px;background:#23294a;color:var(--texto);font-weight:700;text-decoration:none;transition:background .2s}
+  .otro:hover{background:#2f3763}
+  .otro img{border-radius:12px}
+  .par{position:relative;aspect-ratio:460/620}
+  .cel{display:block;border-radius:26px;border:5px solid #05070e;background:#05070e;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .par .cel{position:absolute;width:56%;height:auto}
+  .par .cel:nth-child(1){right:0;top:0;rotate:4deg}
+  .par .cel:nth-child(2){left:0;bottom:0;rotate:-4deg}
+  .bicho{position:absolute;height:auto;filter:drop-shadow(0 18px 16px rgba(0,0,0,.5));animation:vuela 3.4s ease-in-out infinite alternate}
+  .b1{width:43%;right:-13%;bottom:4%}
+  .b2{width:36%;left:-9%;top:3%;scale:-1 1;animation-duration:2.7s;animation-delay:-1s}
+  @keyframes vuela{to{transform:translateY(-16px) rotate(3deg)}}
+  @media(max-width:860px){
+    .universo::after{background:linear-gradient(0deg,var(--fondo),rgba(12,15,28,.86) 40%)}
+    .juega{grid-template-columns:minmax(0,1fr)}.par{max-width:400px;width:92%;margin:10px auto 0}.b1{right:-6%}.b2{left:-6%}
+  }
+
+  /* Historia: cuatro carriles que se abren */
+  .carriles{display:flex;gap:12px;height:min(700px,84vh);margin-top:40px;padding:0 34px}
+  .carril{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;font:inherit;color:var(--texto);text-align:left;background:var(--panel);transform:skewX(-6deg);transition:flex-grow .6s var(--curva),box-shadow .3s}
+  .carril:hover{box-shadow:0 0 0 3px rgba(111,224,47,.55)}
+  .carril[aria-expanded=true]{flex-grow:3.8;cursor:default;box-shadow:0 0 0 4px var(--verde)}
+  .carril img{position:absolute;left:50%;top:0;width:max(100% + 90px,600px);height:100%;transform:translateX(-50%) skewX(6deg);object-fit:cover;object-position:50% 62%}
+  .carril:not([aria-expanded=true]) img{filter:brightness(.72)}
+  .carril:hover img{filter:none}
+  .carril::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,15,28,.95),rgba(12,15,28,.6) 26%,transparent 52%)}
+  .carril .txt{position:absolute;z-index:1;left:0;bottom:0;padding:26px 24px 26px 30px;width:min(480px,100%);transform:skewX(6deg)}
+  .carril strong{display:block;font:700 clamp(1.15rem,1.9vw,1.9rem)/1.05 Titulos,sans-serif;letter-spacing:-.02em}
+  .carril .que{display:block;margin-top:10px;width:min(410px,80vw);color:#d9dce8;opacity:0;transition:opacity .2s}
+  .carril:not([aria-expanded=true]) .que{position:absolute;visibility:hidden}
+  .carril[aria-expanded=true] .que{opacity:1;transition:opacity .4s .25s}
+  @media(max-width:760px){
+    .carriles{flex-direction:column;height:auto;padding:0}.carril,.carril .txt{transform:none}
+    .carril{flex:none;height:112px;transition:height .5s var(--curva)}
+    .carril[aria-expanded=true]{height:480px}
+    .carril img{height:480px;top:50%;transform:translate(-50%,-50%)}
+    .carril .txt{padding:18px}.carril strong{font-size:1.5rem}
+  }
+
+  /* Infinito: los cuatro héroes parados en el escenario */
+  /* Madriguera: cada toque suelta una mosca (mosca.js) */
+  .con-nido{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(20px,5vw,70px)}
+  .madriguera{position:relative;width:clamp(260px,27vw,350px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 88%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .madriguera img{display:block;width:100%;height:100%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.5));transition:filter .2s}.madriguera:hover img{filter:drop-shadow(0 22px 18px rgba(0,0,0,.5)) brightness(1.12)}.madriguera:disabled{cursor:default}
+  .madriguera:focus-visible,[data-m]:focus-visible{outline:3px solid #7dff3c;outline-offset:4px;border-radius:14px}
+  .madriguera-nota{min-height:3.4em}
+  @media(max-width:760px){.con-nido{grid-template-columns:1fr}.madriguera{margin:auto}}
+  @media(prefers-reduced-motion:reduce){.madriguera-nota{display:none}}
+  .infinito{margin-top:clamp(90px,13vw,170px);padding:clamp(190px,22vw,320px) 0 clamp(70px,9vw,120px);overflow:hidden}
+  .infinito::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,13,52,.8),transparent 62%),linear-gradient(180deg,rgba(38,17,66,.72),rgba(38,17,66,.5) 45%,rgba(27,14,48,.97) 76%)}
+  .infinito .sub{color:#e6def3}
+  .heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:36px}
+  .heroe .fig{position:relative;height:clamp(300px,37vw,500px);display:flex;align-items:flex-end;justify-content:center}
+  .heroe .fig::before{content:"";position:absolute;left:50%;bottom:-14px;width:96%;height:74px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent 46%),radial-gradient(closest-side,var(--c),transparent);transition:scale .4s var(--curva)}
+  .heroe picture{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .heroe .fig img{height:100%;width:auto;flex:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:transform .4s var(--curva);transform-origin:50% 100%}
+  .zenko .fig img{margin-left:-14%}
+  @media(min-width:861px){.heroes{grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1.42fr) minmax(0,1.06fr);gap:clamp(8px,1.4vw,20px)}.kronk .fig img{height:92%}.kelda .fig img{margin-left:-16%}.zenko .fig img{margin-left:0}}
+  @media(max-width:860px){.heroe.kronk .fig img{height:80%}}
+  .heroe:hover .fig img{transform:scale(1.06)}.heroe:hover .fig::before{scale:1.12}
+  .heroe .dat{margin-top:34px;font-size:1rem;color:#ddd4ec}
+  .heroe h3{font-size:1.9rem;color:var(--texto);margin-bottom:8px}
+  .heroe b{display:block;color:var(--texto);font-size:1.08rem}
+  .hab{display:flex;gap:12px;align-items:flex-start}.hab img{flex:none;border-radius:50%}.heroe .dat p+p{margin-top:16px}
+  @media(max-width:860px){.heroes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 11vw 18px;gap:0;scrollbar-width:thin;scrollbar-color:#6b4d94 transparent}.heroe{flex:none;width:78vw;padding:0 10px;scroll-snap-align:center}.heroe .fig{height:min(400px,96vw)}}
+
+  /* Capturas */
+  .tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:36px;padding:0 max(20px,calc((100vw - 1140px)/2)) 24px;scrollbar-width:thin;scrollbar-color:#4a5274 transparent}
+  .tira button{flex:none;align-self:flex-start;width:min(250px,62vw);padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:center;color:var(--suave);font:inherit;font-size:.95rem;text-align:left}
+  .tira .cel{width:100%;height:auto;box-shadow:none;margin-bottom:10px;transition:transform .3s var(--curva)}
+  .tira button:hover .cel{transform:translateY(-6px)}
+  .tira button:hover{color:var(--texto)}
+  .tira{padding-top:8px}
+  /* Demo para jugar en la página (demo.js) */
+  .boton.demo{border:0;font:inherit;font-weight:800;cursor:pointer;background:var(--baba);color:#2a1c00}.boton.demo:hover{background:#ffdc55}.boton[hidden]{display:none}
+  .portada .botones{display:flex;flex-wrap:wrap;gap:12px}
+  .prueba{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px clamp(24px,7vw,110px)}
+  .prueba .boton{margin-top:26px}
+  .prueba .cel{width:min(330px,70vw);height:auto}
+  @media(max-width:760px){.portada .botones{justify-content:center}.prueba{grid-template-columns:1fr}.prueba .cel{margin:auto}}
+  #demo-juego{position:fixed;inset:0;width:100vw;height:100dvh;background:#060b16}
+  #demo-juego::backdrop{background:#060b16}
+  #demo-juego canvas{position:absolute;inset:0;margin:auto;height:min(100dvh,177.78vw);width:auto;aspect-ratio:9/16;max-width:100vw;display:block;touch-action:none;cursor:ew-resize;outline:0;user-select:none;-webkit-user-select:none}
+  #demo-juego video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+  .demo-cerrar{position:absolute;z-index:3;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:12px;background:rgba(6,14,28,.82);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+  .demo-aviso,.demo-fin{position:absolute;z-index:2;inset:0;margin:auto;width:min(360px,86vw);height:fit-content;text-align:center}
+  .demo-aviso{font-weight:700}
+  .demo-fin{padding:30px 24px;border-radius:18px;background:rgba(12,18,34,.95)}.demo-fin h3{font-size:1.9rem}.demo-fin p{margin:12px 0 20px;color:#d3d7e4}.demo-fin .boton{display:block;width:100%;margin-top:10px}.demo-fin[hidden],.demo-aviso[hidden]{display:none}
+  dialog{border:0;padding:0;background:none;color:var(--texto);max-width:none;max-height:none}
+  dialog::backdrop{background:rgba(5,7,14,.92)}
+  dialog [hidden]{display:none}
+  #visor img,#visor video{height:min(88svh,1300px);width:auto;max-width:94vw;object-fit:contain;border-radius:20px}
+  #visor button{position:fixed;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:12px;background:var(--panel);color:var(--texto);font-size:1.4rem;cursor:pointer}
+
+  .cierre{margin-top:clamp(80px,12vw,150px);padding:clamp(210px,25vw,370px) 0 70px;overflow:hidden}
+  .cierre .esc{object-position:50% 30%}
+  .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--fondo) 4%,rgba(12,15,28,.86) 50%,rgba(12,15,28,.45))}
+  .cierre .sub{color:#dcdfea}
+  .pasos{list-style:none;margin:36px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pasos li{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 26px 28px;border-radius:18px;background:rgba(21,26,46,.94);box-shadow:inset 0 0 0 2px var(--verde)}
+  .pasos .pronto{box-shadow:inset 0 0 0 1px var(--borde)}
+  .num{font:700 3.4rem/1 Titulos,sans-serif;color:var(--verde);transform:skewX(-7deg)}
+  .pronto .num{color:#7c84a3}
+  .pasos h3{margin:14px 0 8px;font-size:1.4rem}
+  .pasos p{color:#c9cedd;margin-bottom:20px}
+  .pasos .boton,.espera{margin-top:auto}
+  .espera{color:#c0c6d9;font-size:.95rem;font-weight:600}
+  .listo .num::after{content:" ✓"}
+  .aviso{margin-top:22px;padding:14px 18px;border-radius:12px;background:#3a2c10;max-width:70ch}.aviso a{color:#fff}
+  @media(max-width:860px){.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{display:grid;grid-template-columns:52px 1fr;padding:20px}.num{grid-row:1/4;font-size:2.8rem}.pasos h3{margin:4px 0 6px}.pasos p{margin-bottom:14px}.pasos .boton{justify-self:start}}
+  footer{padding:30px 0 44px;color:var(--suave);font-size:.92rem;border-top:1px solid var(--borde)}
+  footer .ancho{display:flex;flex-wrap:wrap;gap:8px 26px}
+  footer a{color:inherit}
+  /* Movimiento ligado al desplazamiento, donde el navegador lo permite */
+  @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+    .portada picture img{animation:fondo linear both;animation-timeline:scroll();animation-range:0 100svh}
+    .par .cel:nth-child(1){animation:sube linear both;animation-timeline:view()}
+    .par .cel:nth-child(2){animation:baja linear both;animation-timeline:view()}
+  }}
+  @keyframes fondo{to{transform:translateY(16%) scale(1.06)}}
+  @keyframes sube{from{transform:translateY(50px)}to{transform:translateY(-30px)}}
+  @keyframes baja{from{transform:translateY(-10px)}to{transform:translateY(20px)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="barra" id="barra">
+  <a class="cabeza" href="#inicio"><img src="img/icono.webp" alt="" width="36" height="36"><span>Flies Must Rush</span></a>
+  <nav aria-label="Secciones"><a href="#historia">Historia</a><a href="#infinito">Infinito</a><a href="#capturas">Capturas</a><a href="#tester">Tester</a></nav>
+</header>
+
+<div class="portada" id="inicio">
+  <picture><source media="(max-width:760px)" srcset="img/portada-movil.webp"><img src="img/portada.webp" alt="" fetchpriority="high"></picture>
+  <div class="ancho"><div class="caja">
+    <h1><img src="img/logo.webp" alt="Flies Must Rush" width="1000" height="936"></h1>
+    <p class="lema">Dirige a un pelotón de ixaris, rescata a los que siguen atrapados y acaba con las moscas.</p>
+    <div>
+      <div class="botones"><a class="boton" href="#tester">Quiero ser tester</a><button class="boton demo" type="button" data-demo hidden>Jugar la demo</button></div>
+      <p class="nota">Del universo de Flies Must Die. Para Android, en desarrollo.</p>
+    </div>
+  </div></div>
+</div>
+
+<main>
+  <div class="universo" id="universo">
+    <img class="esc" src="img/ciudad.webp" alt="" loading="lazy">
+    <div class="ancho juega">
+      <div>
+        <h2>Del universo de Flies Must Die</h2>
+        <p class="sub">Juegas con los ixaris, la raza de Zix, contra las mismas moscas mutantes. Esta vez en vertical y por carriles.</p>
+        <a class="otro" href="https://br105.github.io/fliesmustdie-releases/"><img src="img/icono-die.webp" alt="" width="52" height="52" loading="lazy">Conoce Flies Must Die</a>
+        <h3>Cómo se juega</h3>
+        <ul>
+          <li><b>Mueve a tu pelotón</b>Desliza el dedo de un lado a otro. Los ixaris disparan solos.</li>
+          <li><b>Elige tu carril</b>Suma más ixaris o consigue una mejor arma.</li>
+          <li><b>Rescata a los atrapados</b>Rompe los capullos para liberar ixaris y sumarlos a tu pelotón.</li>
+        </ul>
+      </div>
+      <div class="par">
+        <img class="cel" src="img/j-1_ciudad_a.webp" alt="El pelotón avanza de noche por la ciudad" width="640" height="1386" loading="lazy">
+        <video class="cel solo" src="video/campos.mp4" poster="img/v-campos.webp" aria-label="Video: el pelotón elige uno de tres carriles en los campos" width="590" height="1278" muted loop playsinline preload="none"></video>
+        <img class="bicho b1" data-m="mosca" data-nombre="Mordisca" src="img/mordisca.webp" alt="" loading="lazy">
+        <img class="bicho b2" data-m="salivex" data-nombre="Salivex" src="img/escupidora.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <section class="ancho" id="demo">
+    <div class="prueba">
+      <div><h2>Juega la demo</h2><p class="sub">Un nivel corto en la ciudad, aquí mismo en la página. Mueve a tu pelotón, elige carril, rescata a los atrapados y enfrenta a Sedora.</p><p class="sub">Dura poco más de un minuto. Es una versión sencilla: el juego completo es para Android.</p><button class="boton demo" type="button" data-demo hidden>Jugar la demo</button></div>
+      <img class="cel" src="img/demo/poster.webp" alt="Demo: el pelotón de ixaris dispara a las moscas en la ciudad" width="540" height="960" loading="lazy">
+    </div>
+  </section>
+
+  <section class="ancho" id="historia">
+    <div class="con-nido">
+      <div><h2>Historia</h2><p class="sub">Cada capítulo tiene tres etapas y su propio escenario.</p><p class="sub madriguera-nota" aria-live="polite">Toca la madriguera para que salgan moscas. Te van a atacar: tócalas para matarlas.</p></div>
+      <button class="madriguera" type="button" disabled aria-label="Madriguera: soltar una mosca" data-moscas="mosca,kamikaze,salivex,glotona,patinadora,excavadora"><img src="img/mob/nido.webp" alt="" width="720" height="720" loading="lazy"></button>
+    </div>
+    <div class="carriles" id="carriles">
+      <button class="carril" type="button" aria-expanded="true"><img src="img/cap-ciudad.webp" style="object-position:50% 34%" alt="" loading="lazy"><span class="txt"><strong>La ciudad</strong><span class="que">Elige a qué grupo de ixaris rescatar y derrota a Sedora, la jefa del capítulo.</span></span></button>
+      <button class="carril" type="button" aria-expanded="false"><img src="img/cap-campos.webp" alt="" loading="lazy"><span class="txt"><strong>Los campos</strong><span class="que">Elige uno de tres caminos y rescata a los ixaris antes de que los cubra la baba.</span></span></button>
+      <button class="carril" type="button" aria-expanded="false"><img src="img/cap-costa.webp" alt="" loading="lazy"><span class="txt"><strong>La costa</strong><span class="que">Cruza los muelles y esquiva las olas. Las moscas también pueden caer con ellas.</span></span></button>
+      <button class="carril" type="button" aria-expanded="false"><img src="img/cap-bosque.webp" alt="" loading="lazy"><span class="txt"><strong>El bosque viejo</strong><span class="que">Dispara a los panales para que caigan sobre las moscas.</span></span></button>
+    </div>
+  </section>
+
+  <div class="infinito" id="infinito"><video class="esc solo" src="video/infinito.mp4" poster="img/v-infinito.webp" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none"></video><div class="ancho">
+    <h2>Infinito</h2>
+    <p class="sub">Juega con los cuatro héroes de Flies Must Die y llega lo más lejos que puedas. Consigue mejoras, vence a los jefes y supera tu récord.</p>
+    <div class="heroes">
+      <article class="heroe zix" style="--c:#2f86c4"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/zix.webp"><img src="img/zix-anim.webp" alt="Zix con su pistola Vrok 400" width="525" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Zix</h3><p><b>Vrok 400</b>Pistola de energía. Dispara muy rápido.</p><p class="hab"><img src="img/h-sobrecarga.webp" alt="" width="56" height="56" loading="lazy"><span><b>Sobrecarga</b>Se acelera y dispara a todos lados.</span></p><p class="hab"><img src="img/h-granada.webp" alt="" width="56" height="56" loading="lazy"><span><b>Granada Vrok Gur</b>Explota donde hay más moscas.</span></p></div></article>
+      <article class="heroe kelda" style="--c:#7d55d0"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/kelda.webp"><img src="img/kelda-anim.webp" alt="Kelda con su rifle Ixal 36" width="525" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Kelda</h3><p><b>Ixal 36</b>Rifle de precisión. Cada disparo atraviesa a tres moscas.</p><p class="hab"><img src="img/h-torreta.webp" alt="" width="56" height="56" loading="lazy"><span><b>Torreta Ixal Oru</b>Vuela con ella y dispara a los costados.</span></p><p class="hab"><img src="img/h-pulso.webp" alt="" width="56" height="56" loading="lazy"><span><b>Pulso Ixal 03</b>Carga de energía que recorre la calle.</span></p></div></article>
+      <article class="heroe kronk" style="--c:#dc6420"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/kronk.webp"><img src="img/kronk-anim.webp" alt="Kronk con sus guantes Drahk 216" width="700" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>Kronk</h3><p><b>Drahk 216</b>Guantes de calor. Golpea de cerca y es el más resistente.</p><p class="hab"><img src="img/h-descarga.webp" alt="" width="56" height="56" loading="lazy"><span><b>Embestida</b>Corre al frente y golpea todo a su paso. Tú lo diriges.</span></p><p class="hab"><img src="img/h-aplauso.webp" alt="" width="56" height="56" loading="lazy"><span><b>Aplauso</b>Empuja y aplasta a las moscas de enfrente.</span></p></div></article>
+      <article class="heroe zenko" style="--c:#2f9a68"><div class="fig"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/zenko.webp"><img src="img/zenko-anim.webp" alt="ZenKo con su espada Suhn" width="675" height="620" loading="lazy"></picture></div>
+        <div class="dat"><h3>ZenKo</h3><p><b>Suhn</b>Espada de energía. Cada corte alcanza a varias moscas.</p><p class="hab"><img src="img/h-torbellino.webp" alt="" width="56" height="56" loading="lazy"><span><b>Torbellino</b>Salta de mosca en mosca y las corta.</span></p><p class="hab"><img src="img/h-corte.webp" alt="" width="56" height="56" loading="lazy"><span><b>Corte explosivo</b>Media luna de energía que recorre toda la calle.</span></p></div></article>
+    </div>
+  </div></div>
+
+  <section id="capturas">
+    <div class="ancho"><h2>Videos y capturas</h2><p class="sub">Historia e Infinito. Toca uno para verlo en grande.</p></div>
+    <div class="tira" id="tira" tabindex="0" role="region" aria-label="Videos y capturas"></div>
+  </section>
+
+  <div class="cierre" id="tester">
+    <img class="esc" src="img/cierre.webp" alt="" loading="lazy">
+    <div class="ancho">
+      <h2>Cómo ser tester</h2>
+      <p class="sub">Son tres pasos. Usa la misma cuenta de Google en todos y en la Play Store de tu teléfono.</p>
+      <div class="aviso" id="aviso" hidden>Abriste esta página dentro de Facebook o Instagram, donde no está tu cuenta de Google. Toca <b>⋮</b> arriba a la derecha y elige <b>Abrir en el navegador</b><span id="enChrome">, o <a href="#">ábrela en Chrome</a></span>.</div>
+      <ol class="pasos">
+        <li id="p1"><span class="num" aria-hidden="true">1</span><h3>Únete al grupo</h3><p>Es un grupo de Google. Toca "Unirse al grupo" y regresa a esta página.</p><a class="boton" href="https://groups.google.com/g/fliesmustrush-testers" target="_blank" rel="noopener">Unirme al grupo</a></li>
+        <!-- al abrir la prueba: quitar class="pronto" y cambiar el span por <a class="boton" href="https://play.google.com/apps/testing/PAQUETE"> y <a class="boton" href="https://play.google.com/store/apps/details?id=PAQUETE"> -->
+        <li id="p2" class="pronto"><span class="num" aria-hidden="true">2</span><h3>Acepta ser tester</h3><p>Entra con la misma cuenta y toca "Convertirse en verificador".</p><span class="espera">Disponible cuando abra la prueba</span></li>
+        <li id="p3" class="pronto"><span class="num" aria-hidden="true">3</span><h3>Descárgalo</h3><p>Instálalo desde la Play Store y sigue inscrito al menos 14 días.</p><span class="espera">Disponible cuando abra la prueba</span></li>
+      </ol>
+      <p class="sub">Si algo falla, escríbenos a <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Rush">geckoappsdev@gmail.com</a> con el modelo de tu celular.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="ancho">
+  <span>Flies Must Rush, de <a href="https://br105.github.io/">Gecko Apps</a></span>
+  <a href="https://br105.github.io/fliesmustdie-releases/">Flies Must Die</a>
+  <a href="privacidad.html">Política de privacidad</a>
+  <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Rush">geckoappsdev@gmail.com</a>
+</div></footer>
+
+<dialog id="demo-juego" aria-label="Demo de Flies Must Rush"><video src="video/demo-calle.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas width="720" height="1280" tabindex="0" aria-label="Mueve al pelotón con el dedo, el mouse o las flechas"></canvas><p class="demo-aviso" role="status" hidden></p><div class="demo-fin" hidden><h3></h3><p></p><button class="boton demo" type="button">Jugar otra vez</button><a class="boton" href="#tester">Quiero ser tester</a></div><button class="demo-cerrar" type="button" aria-label="Cerrar la demo">&times;</button></dialog>
+<dialog id="visor" aria-label="En grande"><button type="button" aria-label="Cerrar">&times;</button><img alt=""><video controls muted loop playsinline preload="none"></video></dialog>
+
+<script>
+  addEventListener('scroll', function () { document.getElementById('barra').classList.toggle('solida', scrollY > innerHeight * .6); }, { passive: true });
+
+  var carriles = document.querySelectorAll('.carril');
+  carriles.forEach(function (c) {
+    c.addEventListener('click', function () { carriles.forEach(function (o) { o.setAttribute('aria-expanded', o === c); }); });
+  });
+
+  var visor = document.getElementById('visor'), grande = visor.querySelector('img');
+  var cine = visor.querySelector('video');
+  [['ciudad', 'Rescate y pelea con Sedora', 1],
+   ['zix', 'Sobrecarga de Zix', 1],
+   ['costa', 'Las olas de la costa', 1],
+   ['kelda', 'Torreta de Kelda', 1],
+   ['bosque', 'Los panales del bosque viejo', 1],
+   ['kronk', 'Embestida de Kronk', 1],
+   ['1_ciudad_jefa_sedora', 'Sedora, jefa de la ciudad'],
+   ['zenko', 'Torbellino de ZenKo', 1],
+   ['3_costa_ola', 'Una ola en la costa'],
+   ['4_bosque_panal', 'Panal en el bosque viejo'],
+   ['2_campos_a', 'Los campos'],
+   ['3_costa_muelles', 'Los muelles de la costa'],
+   ['4_bosque_b', 'Rescate en el bosque viejo']
+  ].forEach(function (f) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = (f[2] ? '<video class="cel solo" src="video/' + f[0] + '.mp4" poster="img/v-' + f[0] + '.webp" width="590" height="1278" muted loop playsinline preload="none"></video>'
+      : '<img class="cel" src="img/j-' + f[0] + '.webp" alt="" loading="lazy" width="640" height="1386">') + f[1];
+    b.addEventListener('click', function () {
+      grande.hidden = !!f[2]; cine.hidden = !f[2];
+      if (f[2]) { cine.src = 'video/' + f[0] + '.mp4'; cine.poster = 'img/v-' + f[0] + '.webp'; cine.setAttribute('aria-label', f[1]); cine.play().catch(function () {}); }
+      else { grande.src = 'img/j-' + f[0] + '.webp'; grande.alt = f[1]; }
+      visor.showModal();
+    });
+    document.getElementById('tira').appendChild(b);
+  });
+  var ua = navigator.userAgent, p1 = document.getElementById('p1');
+  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+    document.getElementById('aviso').hidden = false;
+    if (/Android/i.test(ua)) document.querySelector('#enChrome a').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    else document.getElementById('enChrome').remove();
+  }
+  try { if (localStorage.fmr_p1) p1.classList.add('listo'); } catch (e) {}
+  p1.querySelector('a').addEventListener('click', function () { p1.classList.add('listo'); try { localStorage.fmr_p1 = 1; } catch (e) {} });
+
+  visor.addEventListener('click', function (e) { if (e.target !== grande && e.target !== cine) visor.close(); });
+  visor.addEventListener('close', function () { cine.pause(); });
+
+  // Los videos corren solos y sin sonido, solo mientras se ven; no arrancan con ahorro de datos ni con menos movimiento
+  var red = navigator.connection;
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(red && (red.saveData || /2g|3g/.test(red.effectiveType || '')))) {
+    var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: .15 });
+    document.querySelectorAll('video.solo').forEach(function (v) { ojo.observe(v); });
+  }
+</script>
+<script src="mosca.js" defer></script>
+<script src="demo.js" defer></script>
+</body>
+</html>
