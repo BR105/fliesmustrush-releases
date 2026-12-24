@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flies Must Rush, juego de carriles para Android</title>
 <meta name="claude:search" content="Página del juego Flies Must Rush para Android: portada en la costa, su relación con Flies Must Die y cómo se juega, los capítulos de la historia, héroes animados del modo Infinito, videos, capturas verticales y pasos para ser tester. Diseño oscuro azul noche con baba verde animada.">
-<meta name="description" content="Del universo de Flies Must Die: guía a un pelotón de ixaris por un mundo tomado por las moscas. Juego de carriles para Android, en desarrollo.">
+<meta name="description" content="Del universo de Flies Must Die: guía a un pelotón de ixaris por un mundo tomado por las moscas. Juego de carriles para Android, en pruebas.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gecko Apps">
 <meta property="og:title" content="Flies Must Rush">
@@ -174,13 +174,10 @@
   .cierre .sub{color:#dcdfea}
   .pasos{list-style:none;margin:36px 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .pasos li{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 26px 28px;border-radius:18px;background:rgba(21,26,46,.94);box-shadow:inset 0 0 0 2px var(--verde)}
-  .pasos .pronto{box-shadow:inset 0 0 0 1px var(--borde)}
   .num{font:700 3.4rem/1 Titulos,sans-serif;color:var(--verde);transform:skewX(-7deg)}
-  .pronto .num{color:#7c84a3}
   .pasos h3{margin:14px 0 8px;font-size:1.4rem}
   .pasos p{color:#c9cedd;margin-bottom:20px}
-  .pasos .boton,.espera{margin-top:auto}
-  .espera{color:#c0c6d9;font-size:.95rem;font-weight:600}
+  .pasos .boton{margin-top:auto}
   .listo .num::after{content:" ✓"}
   .aviso{margin-top:22px;padding:14px 18px;border-radius:12px;background:#3a2c10;max-width:70ch}.aviso a{color:#fff}
   .pasos #p1{grid-column:1/-1}
@@ -218,7 +215,7 @@
     <p class="lema">Dirige a un pelotón de ixaris, rescata a los que siguen atrapados y acaba con las moscas.</p>
     <div>
       <div class="botones"><a class="boton" href="#tester">Quiero ser tester</a><button class="boton demo" type="button" data-demo hidden>Jugar la demo</button></div>
-      <p class="nota">Del universo de Flies Must Die. Para Android, en desarrollo.</p>
+      <p class="nota">Del universo de Flies Must Die. Para Android, en pruebas.</p>
     </div>
   </div></div>
 </div>
@@ -301,9 +298,8 @@
           </div>
           <a class="boton" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Ffliesmustrush-testers%2Fabout%3Fhl%3Des-419" target="_blank" rel="noopener">Unirme al grupo</a>
           <p class="ayuda">Si dice "No tienes permiso", todavía no te has unido o entraste con otra cuenta. Regresa aquí y toca otra vez el botón.</p></li>
-        <!-- al abrir la prueba: quitar class="pronto" y cambiar el span por <a class="boton" href="https://play.google.com/apps/testing/PAQUETE"> y <a class="boton" href="https://play.google.com/store/apps/details?id=PAQUETE"> -->
-        <li id="p2"><span class="num" aria-hidden="true">2</span><h3>Acepta ser tester</h3><p>El botón aparecerá aquí cuando abra la prueba en Google Play. Si ya te uniste al grupo, ya estás en la lista.</p><span class="espera">La prueba todavía no abre</span></li>
-        <li id="p3"><span class="num" aria-hidden="true">3</span><h3>Descárgalo</h3><p>Lo instalarás desde la Play Store. Mientras tanto puedes <a href="#demo">jugar la demo</a>.</p><span class="espera">La prueba todavía no abre</span></li>
+        <li id="p2"><span class="num" aria-hidden="true">2</span><h3>Acepta ser tester</h3><p>Entra con la misma cuenta y toca el botón azul: "Convertirse en verificador" o "Become a tester".</p><a class="boton" href="https://play.google.com/apps/testing/com.fliesmustrush.game" target="_blank" rel="noopener">Aceptar la prueba</a></li>
+        <li id="p3"><span class="num" aria-hidden="true">3</span><h3>Descárgalo</h3><p>Instálalo desde la Play Store y sigue inscrito al menos 14 días. Si dice que no está disponible, espera unos minutos.</p><a class="boton" href="https://play.google.com/store/apps/details?id=com.fliesmustrush.game" target="_blank" rel="noopener">Abrir en la Play Store</a></li>
       </ol>
       <p class="sub">Si algo falla, escríbenos a <a href="mailto:geckoappsdev@gmail.com?subject=Flies%20Must%20Rush">geckoappsdev@gmail.com</a> con el modelo de tu celular.</p>
     </div>
@@ -358,14 +354,17 @@
     });
     document.getElementById('tira').appendChild(b);
   });
-  var ua = navigator.userAgent, p1 = document.getElementById('p1');
+  var ua = navigator.userAgent;
   if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
     document.getElementById('aviso').hidden = false;
     if (/Android/i.test(ua)) document.querySelector('#enChrome a').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
     else document.getElementById('enChrome').remove();
   }
-  try { if (localStorage.fmr_p1) p1.classList.add('listo'); } catch (e) {}
-  p1.querySelector('a').addEventListener('click', function () { p1.classList.add('listo'); try { localStorage.fmr_p1 = 1; } catch (e) {} });
+  ['p1', 'p2', 'p3'].forEach(function (id) {
+    var li = document.getElementById(id);
+    try { if (localStorage['fmr_' + id]) li.classList.add('listo'); } catch (e) {}
+    li.querySelector('a').addEventListener('click', function () { li.classList.add('listo'); try { localStorage['fmr_' + id] = 1; } catch (e) {} });
+  });
 
   visor.addEventListener('click', function (e) { if (e.target !== grande && e.target !== cine) visor.close(); });
   visor.addEventListener('close', function () { cine.pause(); });
